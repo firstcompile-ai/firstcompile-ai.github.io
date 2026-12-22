@@ -2,7 +2,6 @@
   const GITHUB_USER = "firstcompile-ai";
   const EMAIL = "officialshahid156@gmail.com";
 
-  // Verified Tech Stack
   const TECH_STACK = [
     { name: "Kotlin", layer: "Android", category: "android" },
     { name: "Java", layer: "Android", category: "android" },
@@ -13,29 +12,42 @@
     { name: "JavaScript", layer: "Frontend", category: "frontend" },
     { name: "React", layer: "Frontend", category: "frontend" },
     { name: "Firebase", layer: "Backend & RTDB", category: "backend" },
-    { name: "Supabase", layer: "Backend & Postgres", category: "backend" },
+    { name: "Supabase", layer: "Backend & DB", category: "backend" },
     { name: "Node.js", layer: "Runtime", category: "backend" },
     { name: "REST APIs", layer: "Architecture", category: "backend" },
     { name: "Python", layer: "AI & Scripting", category: "ai" },
-    { name: "Gemini API", layer: "LLM Integration", category: "ai" },
+    { name: "Gemini API", layer: "LLM API", category: "ai" },
     { name: "AI Agents", layer: "Automation", category: "ai" },
-    { name: "Prompt Engineering", layer: "AI Systems", category: "ai" },
+    { name: "Prompt Eng.", layer: "AI Systems", category: "ai" },
     { name: "Git", layer: "Version Control", category: "devops" },
-    { name: "GitHub", layer: "Hosting & Collab", category: "devops" },
-    { name: "GitHub Actions", layer: "CI/CD Pipelines", category: "devops" },
-    { name: "Termux", layer: "Mobile Linux Env", category: "devops" }
+    { name: "GitHub", layer: "Hosting", category: "devops" },
+    { name: "GitHub Actions", layer: "CI/CD", category: "devops" },
+    { name: "Termux", layer: "Mobile Linux", category: "devops" }
   ];
 
   let liveRepos = [];
   let liveProfile = null;
 
-  // 1. Scroll Progress Bar
+  // 1. Scroll Progress Bar & Active Nav Link
   const scrollProgress = document.getElementById("scrollProgress");
+  const sections = document.querySelectorAll("section[id]");
+  const navItems = document.querySelectorAll(".nav-link");
+
   window.addEventListener("scroll", () => {
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
     scrollProgress.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+    let currentId = "";
+    sections.forEach((sec) => {
+      if (scrollTop >= sec.offsetTop - 160) {
+        currentId = sec.id;
+      }
+    });
+    navItems.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+    });
   }, { passive: true });
 
   // 2. Mobile Navigation Toggle
@@ -74,7 +86,7 @@
         setTimeout(tickTyping, 1800);
         return;
       }
-      setTimeout(tickTyping, 48);
+      setTimeout(tickTyping, 46);
     } else {
       charIdx--;
       typedOutput.textContent = current.slice(0, charIdx);
@@ -84,30 +96,49 @@
         setTimeout(tickTyping, 320);
         return;
       }
-      setTimeout(tickTyping, 26);
+      setTimeout(tickTyping, 24);
     }
   }
   tickTyping();
 
-  // 4. Spotlight Hover Glow & 3D Tilt Card
-  document.querySelectorAll(".spotlight-card").forEach((card) => {
-    card.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
-      card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+  // 4. Spotlight Hover Glow, Magnetic Buttons & 3D Tilt Card
+  function bindSpotlights() {
+    document.querySelectorAll(".spotlight-card").forEach((card) => {
+      if (card.dataset.spotlightBound) return;
+      card.dataset.spotlightBound = "1";
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+      });
     });
-  });
+  }
+  bindSpotlights();
 
-  const tiltCard = document.getElementById("tiltCard");
-  if (tiltCard && window.matchMedia("(pointer: fine)").matches) {
-    tiltCard.addEventListener("mousemove", (e) => {
-      const rect = tiltCard.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      tiltCard.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg)`;
-    });
-    tiltCard.addEventListener("mouseleave", () => {
-      tiltCard.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+  if (window.matchMedia("(pointer: fine)").matches) {
+    const tiltCard = document.getElementById("tiltCard");
+    if (tiltCard) {
+      tiltCard.addEventListener("mousemove", (e) => {
+        const rect = tiltCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        tiltCard.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg)`;
+      });
+      tiltCard.addEventListener("mouseleave", () => {
+        tiltCard.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+      });
+    }
+
+    document.querySelectorAll(".magnetic").forEach((btn) => {
+      btn.addEventListener("mousemove", (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * 0.16;
+        const y = (e.clientY - rect.top - rect.height / 2) * 0.16;
+        btn.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      });
+      btn.addEventListener("mouseleave", () => {
+        btn.style.transform = "";
+      });
     });
   }
 
@@ -119,11 +150,30 @@
         revealObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
 
   document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
-  // 6. Render Filterable Tech Stack
+  // 6. Smooth Counter Animation for Live API Numbers
+  function animateNumber(el, target) {
+    const num = Number(target);
+    if (!Number.isFinite(num)) {
+      el.textContent = target;
+      return;
+    }
+    const start = 0;
+    const duration = 650;
+    const startTime = performance.now();
+    function step(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(start + (num - start) * eased);
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // 7. Render Filterable Tech Stack
   const stackGrid = document.getElementById("stackGrid");
   function renderStack(category = "all") {
     const filtered = category === "all"
@@ -154,7 +204,7 @@
     });
   });
 
-  // 7. Live GitHub REST API Sync (100% Real Data)
+  // 8. Live GitHub REST API Sync (100% Real Data, Zero Hardcoded Fallbacks)
   function formatDate(iso) {
     if (!iso) return "N/A";
     return new Date(iso).toLocaleDateString("en-IN", {
@@ -176,15 +226,15 @@
   function renderRepos(list) {
     if (!list.length) {
       reposGrid.innerHTML = `
-        <div class="repo-card spotlight-card">
+        <article class="repo-card glass-card">
           <p class="repo-desc">No matching public repositories found.</p>
-        </div>
+        </article>
       `;
       return;
     }
 
     reposGrid.innerHTML = list.map((repo) => `
-      <article class="repo-card spotlight-card">
+      <article class="repo-card glass-card spotlight-card">
         <div>
           <div class="repo-head">
             <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="repo-title mono">${escapeHtml(repo.name)}</a>
@@ -210,10 +260,12 @@
             </svg>
             ${repo.forks_count}
           </span>
-          <span>Updated ${formatDate(repo.pushed_at)}</span>
+          <span>${formatDate(repo.pushed_at)}</span>
         </div>
       </article>
     `).join("");
+
+    bindSpotlights();
   }
 
   async function syncGitHub() {
@@ -225,7 +277,7 @@
       ]);
 
       if (!userRes.ok || !reposRes.ok) {
-        throw new Error("GitHub API rate limit reached");
+        throw new Error(`HTTP ${userRes.status}`);
       }
 
       const user = await userRes.json();
@@ -236,17 +288,21 @@
 
       const totalStars = liveRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
 
-      document.getElementById("statRepos").textContent = user.public_repos ?? liveRepos.length;
-      document.getElementById("statFollowers").textContent = user.followers ?? 0;
-      document.getElementById("statStars").textContent = totalStars;
+      animateNumber(document.getElementById("statRepos"), user.public_repos ?? liveRepos.length);
+      animateNumber(document.getElementById("statFollowers"), user.followers ?? 0);
+      animateNumber(document.getElementById("statStars"), totalStars);
       document.getElementById("statSince").textContent = user.created_at
         ? new Date(user.created_at).getFullYear()
-        : "2026";
+        : "--";
 
       if (user.avatar_url) document.getElementById("ghAvatar").src = user.avatar_url;
       if (user.name) document.getElementById("ghName").textContent = user.name;
       if (user.bio) document.getElementById("heroBio").textContent = user.bio;
-      if (user.company) document.getElementById("ghCompany").textContent = `"${user.company.trim()}"`;
+      if (user.company) {
+        const cleanCompany = user.company.trim();
+        document.getElementById("ghCompany").textContent = `"${cleanCompany}"`;
+        document.getElementById("ghStudioTag").textContent = cleanCompany;
+      }
       if (user.location) document.getElementById("ghLocation").textContent = `"${user.location}"`;
       if (user.created_at) document.getElementById("ghJoined").textContent = `"${formatDate(user.created_at)}"`;
 
@@ -259,21 +315,23 @@
 
       renderRepos(liveRepos);
     } catch (err) {
-      syncStatus.textContent = "Cached Profile Mode";
-      document.getElementById("statRepos").textContent = "3";
-      document.getElementById("statFollowers").textContent = "1";
-      document.getElementById("statStars").textContent = "0";
+      syncStatus.textContent = "GitHub API Rate Limited";
       reposGrid.innerHTML = `
-        <article class="repo-card spotlight-card">
+        <article class="repo-card glass-card">
           <div>
             <div class="repo-head">
-              <a href="https://github.com/firstcompile-ai" target="_blank" rel="noopener noreferrer" class="repo-title mono">github.com/firstcompile-ai</a>
-              <span class="repo-badge mono">Live</span>
+              <a href="https://github.com/firstcompile-ai?tab=repositories" target="_blank" rel="noopener noreferrer" class="repo-title mono">github.com/firstcompile-ai</a>
+              <span class="repo-badge mono">External</span>
             </div>
-            <p class="repo-desc">GitHub public API rate limit reached for this network. Visit the GitHub profile directly to browse all repositories.</p>
+            <p class="repo-desc">GitHub public API rate limit reached on this network. Open GitHub directly to inspect live repositories.</p>
+          </div>
+          <div class="repo-meta mono">
+            <button type="button" class="mini-btn mini-btn-primary mono" id="retrySyncBtn">Retry Live Sync</button>
           </div>
         </article>
       `;
+      const retryBtn = document.getElementById("retrySyncBtn");
+      if (retryBtn) retryBtn.addEventListener("click", syncGitHub);
     }
   }
   syncGitHub();
@@ -290,29 +348,19 @@
     renderRepos(filtered);
   });
 
-  // 8. Copy Email & Mailto Composer
+  // 9. One-Click Copy Email
   const copyBtn = document.getElementById("copyEmailBtn");
   copyBtn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(EMAIL);
-      copyBtn.textContent = "Copied";
-      setTimeout(() => { copyBtn.textContent = "Copy"; }, 1800);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => { copyBtn.textContent = "Copy Address"; }, 1800);
     } catch {
-      copyBtn.textContent = EMAIL;
+      window.location.href = `mailto:${EMAIL}`;
     }
   });
 
-  document.getElementById("mailComposer").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("senderName").value.trim();
-    const subject = document.getElementById("mailSubject").value.trim();
-    const body = document.getElementById("mailBody").value.trim();
-    const fullBody = `Hi Shahid,\n\n${body}\n\n— ${name}`;
-    const mailtoUrl = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
-    window.location.href = mailtoUrl;
-  });
-
-  // 9. Interactive Terminal Modal (Ctrl+K)
+  // 10. Interactive Terminal Modal (Ctrl+K)
   const modal = document.getElementById("terminalModal");
   const openBtn = document.getElementById("openTerminalBtn");
   const closeBtn = document.getElementById("closeTerminalBtn");
@@ -333,7 +381,7 @@
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
     if (!termOutput.childElementCount) {
-      appendTerm("First Compile Interactive Shell [v1.0]", "term-cmd");
+      appendTerm("First Compile Interactive Shell [v2.0]", "term-cmd");
       appendTerm("Type 'help' to list available commands.", "term-muted");
     }
     setTimeout(() => termInput.focus(), 50);
@@ -367,7 +415,7 @@
     if (cmd === "help") {
       appendTerm("Available commands:\n  whoami   - Verified developer identity\n  stack    - Core technology stack\n  repos    - Live public GitHub repositories\n  contact  - Direct email & location\n  github   - Open github.com/firstcompile-ai\n  clear    - Clear terminal output");
     } else if (cmd === "whoami") {
-      appendTerm(`Name: Md. Shahid (First Compile)\nStudio: Flexible Software\nLocation: ${liveProfile?.location || "Araria, Bihar 854311"}\nBio: ${liveProfile?.bio || "Full-Stack Android & Web Developer"}`);
+      appendTerm(`Name: Md. Shahid (First Compile)\nStudio: ${liveProfile?.company?.trim() || "Flexible Software"}\nLocation: ${liveProfile?.location || "Araria, Bihar 854311"}\nBio: ${liveProfile?.bio || "Full-Stack Android & Web Developer"}`);
     } else if (cmd === "stack") {
       appendTerm(TECH_STACK.map((t) => t.name).join(" • "));
     } else if (cmd === "repos") {
@@ -390,7 +438,7 @@
     termInput.value = "";
   });
 
-  // 10. Animated Obsidian Cyber Constellation Canvas
+  // 11. Animated Obsidian Cyber Constellation Canvas
   const canvas = document.getElementById("bgCanvas");
   const ctx = canvas.getContext("2d");
   let particles = [];
@@ -401,13 +449,13 @@
   function resizeCanvas() {
     w = canvas.width = window.innerWidth;
     h = canvas.height = window.innerHeight;
-    const count = Math.min(68, Math.floor((w * h) / 22000));
+    const count = Math.min(64, Math.floor((w * h) / 24000));
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.42,
-      vy: (Math.random() - 0.5) * 0.42,
-      r: Math.random() * 1.8 + 0.8
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 1.7 + 0.8
     }));
   }
 
@@ -436,19 +484,17 @@
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(57, 255, 20, 0.55)";
+      ctx.fillStyle = "rgba(57, 255, 20, 0.52)";
       ctx.fill();
 
       for (let j = i + 1; j < particles.length; j++) {
         const q = particles[j];
-        const dx = p.x - q.x;
-        const dy = p.y - q.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 130) {
+        const dist = Math.hypot(p.x - q.x, p.y - q.y);
+        if (dist < 125) {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = `rgba(57, 255, 20, ${(1 - dist / 130) * 0.14})`;
+          ctx.strokeStyle = `rgba(57, 255, 20, ${(1 - dist / 125) * 0.14})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -456,11 +502,11 @@
 
       if (pointer.x !== null) {
         const distP = Math.hypot(p.x - pointer.x, p.y - pointer.y);
-        if (distP < 160) {
+        if (distP < 155) {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(pointer.x, pointer.y);
-          ctx.strokeStyle = `rgba(0, 245, 212, ${(1 - distP / 160) * 0.24})`;
+          ctx.strokeStyle = `rgba(0, 245, 212, ${(1 - distP / 155) * 0.24})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }

@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>First Compile — Md. Shahid | Full-Stack Android, Web &amp; AI Developer</title>
-  <meta name="description" content="Official developer portfolio of Md. Shahid (First Compile) at Flexible Software. Full-Stack Android, Web &amp; AI Developer building modern applications and digital products." />
-  <meta name="theme-color" content="#050806" />
+  <meta name="description" content="Official live developer portfolio of Md. Shahid (First Compile) at Flexible Software. Full-Stack Android, Web &amp; AI Developer building modern applications and digital products." />
+  <meta name="theme-color" content="#040705" />
   <meta property="og:title" content="First Compile — Md. Shahid" />
   <meta property="og:description" content="Full-Stack Android &amp; Web Developer | Building AI-powered applications, modern websites &amp; digital products." />
   <meta property="og:type" content="website" />
@@ -17,22 +17,24 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Scroll Progress Indicator -->
+  <!-- Scroll Progress Bar -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- Interactive Obsidian Particle Canvas -->
   <canvas id="bgCanvas" aria-hidden="true"></canvas>
 
-  <!-- Ambient Mesh Gradients -->
-  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
-  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+  <!-- Subtle Cyber Grid + Animated Aurora Orbs -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="aurora-orb orb-1" aria-hidden="true"></div>
+  <div class="aurora-orb orb-2" aria-hidden="true"></div>
+  <div class="aurora-orb orb-3" aria-hidden="true"></div>
 
-  <!-- Navigation -->
+  <!-- Floating Glass Navbar -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="First Compile Home">
         <span class="brand-mark">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="16 18 22 12 16 6"></polyline>
             <polyline points="8 6 2 12 8 18"></polyline>
           </svg>
@@ -44,12 +46,12 @@
         <a href="#domains" class="nav-link">Domains</a>
         <a href="#stack" class="nav-link">Tech Stack</a>
         <a href="#repositories" class="nav-link">Repositories</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#connect" class="nav-link">Connect</a>
       </nav>
 
       <div class="nav-actions">
         <button class="btn-terminal" id="openTerminalBtn" type="button" aria-label="Open Interactive Terminal">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="4 17 10 11 4 5"></polyline>
             <line x1="12" y1="19" x2="20" y2="19"></line>
           </svg>
@@ -58,7 +60,7 @@
         </button>
 
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -73,7 +75,7 @@
     <section class="hero section">
       <div class="container hero-grid">
         <div class="hero-content reveal">
-          <div class="status-pill">
+          <div class="status-pill glass-pill">
             <span class="pulse-dot"></span>
             <span class="mono">@firstcompile-ai // Live GitHub Sync</span>
           </div>
@@ -86,55 +88,53 @@
             Full-Stack Android &amp; Web Developer | Building AI-powered applications, modern websites &amp; digital products.
           </p>
 
-          <div class="typing-bar mono" aria-label="Current Engineering Focus">
+          <div class="typing-bar glass-inset mono" aria-label="Current Engineering Focus">
             <span class="prompt-sign">$</span>
-            <span id="typedOutput"></span>
-            <span class="caret" aria-hidden="true"></span>
+            <span class="typed-wrap">
+              <span id="typedOutput"></span><span class="caret" aria-hidden="true"></span>
+            </span>
           </div>
 
           <div class="hero-cta">
-            <a href="#repositories" class="btn btn-primary">
+            <a href="#repositories" class="btn btn-primary magnetic">
               <span>Explore Live Repos</span>
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
-            <a href="https://github.com/firstcompile-ai" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+            <a href="https://github.com/firstcompile-ai" target="_blank" rel="noopener noreferrer" class="btn btn-glass magnetic">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
               </svg>
               <span>GitHub Profile</span>
             </a>
           </div>
 
-          <!-- Live GitHub Metrics Strip -->
-          <div class="metrics-strip">
+          <!-- Live GitHub Metrics Grid -->
+          <div class="metrics-grid glass-card">
             <div class="metric-item">
               <span class="metric-value mono" id="statRepos">--</span>
               <span class="metric-label">Public Repos</span>
             </div>
-            <div class="metric-divider"></div>
             <div class="metric-item">
               <span class="metric-value mono" id="statFollowers">--</span>
               <span class="metric-label">Followers</span>
             </div>
-            <div class="metric-divider"></div>
             <div class="metric-item">
               <span class="metric-value mono" id="statStars">--</span>
               <span class="metric-label">Total Stars</span>
             </div>
-            <div class="metric-divider"></div>
             <div class="metric-item">
-              <span class="metric-value mono" id="statSince">2026</span>
+              <span class="metric-value mono" id="statSince">--</span>
               <span class="metric-label">Active Since</span>
             </div>
           </div>
         </div>
 
-        <!-- 3D Interactive Developer Identity Card -->
+        <!-- 3D Liquid Glass Identity Card -->
         <div class="hero-visual reveal">
-          <div class="identity-card spotlight-card" id="tiltCard">
+          <div class="identity-card glass-card glass-shimmer spotlight-card" id="tiltCard">
             <div class="card-topbar">
               <div class="window-dots">
                 <span class="dot dot-red"></span>
@@ -146,17 +146,17 @@
 
             <div class="profile-header">
               <div class="avatar-ring">
-                <img id="ghAvatar" src="https://avatars.githubusercontent.com/u/297342427?v=4" alt="Md. Shahid — First Compile" width="76" height="76" />
+                <img id="ghAvatar" src="https://avatars.githubusercontent.com/u/297342427?v=4" alt="Md. Shahid — First Compile" width="70" height="70" />
                 <span class="online-indicator" title="Active on GitHub"></span>
               </div>
               <div class="profile-meta">
                 <h2 id="ghName">First Compile</h2>
                 <p class="mono accent-text">Md. Shahid • @firstcompile-ai</p>
-                <span class="studio-tag">Flexible Software</span>
+                <span class="studio-tag" id="ghStudioTag">Flexible Software</span>
               </div>
             </div>
 
-            <div class="code-panel mono">
+            <div class="code-panel glass-inset mono">
               <div class="code-line"><span class="ln">01</span><span class="c-key">"developer"</span>: <span class="c-str">"Md. Shahid"</span>,</div>
               <div class="code-line"><span class="ln">02</span><span class="c-key">"brand"</span>: <span class="c-str">"First Compile"</span>,</div>
               <div class="code-line"><span class="ln">03</span><span class="c-key">"studio"</span>: <span class="c-str" id="ghCompany">"Flexible Software"</span>,</div>
@@ -167,9 +167,7 @@
 
             <div class="card-footer">
               <span class="mono sync-status" id="syncStatus">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
+                <span class="sync-spinner"></span>
                 Syncing GitHub API...
               </span>
               <a href="mailto:officialshahid156@gmail.com" class="mono card-email-link">officialshahid156@gmail.com</a>
@@ -189,15 +187,15 @@
         </div>
 
         <div class="domains-grid">
-          <article class="domain-card spotlight-card reveal">
+          <article class="domain-card glass-card spotlight-card reveal">
             <div class="domain-icon">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
                 <line x1="12" y1="18" x2="12.01" y2="18"></line>
               </svg>
             </div>
             <h3>Native Android Engineering</h3>
-            <p>Production-ready Android apps crafted with Kotlin, Java, Jetpack Compose, and Material 3. Designed for fluid animations, vector iconography, and clean architecture.</p>
+            <p>Production-ready Android apps crafted with Kotlin, Java, Jetpack Compose, and Material 3. Built for fluid animations, vector iconography, and clean architecture.</p>
             <div class="tag-row mono">
               <span>Kotlin</span>
               <span>Jetpack Compose</span>
@@ -205,9 +203,9 @@
             </div>
           </article>
 
-          <article class="domain-card spotlight-card reveal">
+          <article class="domain-card glass-card spotlight-card reveal">
             <div class="domain-icon">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 2a4 4 0 0 1 4 4v2h2a4 4 0 0 1 0 8h-2v2a4 4 0 0 1-8 0v-2H6a4 4 0 0 1 0-8h2V6a4 4 0 0 1 4-4z"></path>
                 <circle cx="12" cy="12" r="2"></circle>
               </svg>
@@ -221,9 +219,9 @@
             </div>
           </article>
 
-          <article class="domain-card spotlight-card reveal">
+          <article class="domain-card glass-card spotlight-card reveal">
             <div class="domain-icon">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <line x1="2" y1="12" x2="22" y2="12"></line>
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
@@ -238,9 +236,9 @@
             </div>
           </article>
 
-          <article class="domain-card spotlight-card reveal">
+          <article class="domain-card glass-card spotlight-card reveal">
             <div class="domain-icon">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="4 17 10 11 4 5"></polyline>
                 <line x1="12" y1="19" x2="20" y2="19"></line>
               </svg>
@@ -283,131 +281,115 @@
     <section class="section" id="repositories">
       <div class="container">
         <div class="section-header-row reveal">
-          <div>
+          <div class="section-header-text">
             <span class="section-kicker mono">03 // LIVE GITHUB FEED</span>
             <h2 class="section-title">Public Repositories</h2>
-            <p class="section-desc">Fetched live from <code>api.github.com/users/firstcompile-ai/repos</code> — zero static placeholders.</p>
+            <p class="section-desc">Fetched live from <code>api.github.com/users/firstcompile-ai/repos</code>.</p>
           </div>
 
-          <div class="repo-search-wrap">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <div class="repo-search-wrap glass-inset">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input type="search" id="repoSearch" placeholder="Filter repositories..." aria-label="Filter repositories" />
+            <input type="search" id="repoSearch" placeholder="Search repositories..." aria-label="Search repositories" />
           </div>
         </div>
 
         <div class="repos-grid" id="reposGrid">
-          <!-- Populated dynamically via GitHub REST API -->
-          <div class="repo-skeleton"></div>
-          <div class="repo-skeleton"></div>
-          <div class="repo-skeleton"></div>
+          <div class="repo-skeleton glass-card"></div>
+          <div class="repo-skeleton glass-card"></div>
+          <div class="repo-skeleton glass-card"></div>
         </div>
 
         <!-- Live Contribution Chart -->
-        <div class="contribution-card spotlight-card reveal">
+        <div class="contribution-card glass-card spotlight-card reveal">
           <div class="contribution-head">
             <div>
-              <span class="mono accent-text">LIVE CONTRIBUTION ACTIVITY</span>
+              <span class="mono accent-text label-sm">LIVE CONTRIBUTION ACTIVITY</span>
               <h3>GitHub Commit Graph</h3>
             </div>
             <a href="https://github.com/firstcompile-ai" target="_blank" rel="noopener noreferrer" class="mono view-all-link">
-              View on GitHub
+              View Profile
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="7" y1="17" x2="17" y2="7"></line>
                 <polyline points="7 7 17 7 17 17"></polyline>
               </svg>
             </a>
           </div>
-          <div class="chart-wrap">
+          <div class="chart-wrap glass-inset">
             <img src="https://ghchart.rshah.org/39FF14/firstcompile-ai" alt="Live GitHub Contribution Graph for firstcompile-ai" loading="lazy" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Direct Contact Section -->
-    <section class="section" id="contact">
+    <!-- Direct Verified Connect Hub (Zero Fake Forms) -->
+    <section class="section" id="connect">
       <div class="container">
-        <div class="contact-shell spotlight-card reveal">
-          <div class="contact-left">
-            <span class="section-kicker mono">04 // CONNECT</span>
+        <div class="connect-shell glass-card glass-shimmer spotlight-card reveal">
+          <div class="connect-header">
+            <span class="section-kicker mono">04 // DIRECT CHANNELS</span>
             <h2 class="section-title">Let's Build Something Real.</h2>
             <p class="section-desc">
               Available for Android app engineering, full-stack web builds, AI integrations, and open-source collaborations under <strong>Flexible Software</strong>.
             </p>
+          </div>
 
-            <div class="contact-cards">
-              <div class="contact-row">
-                <div class="contact-icon">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <div class="connect-grid">
+            <!-- Email Channel -->
+            <div class="channel-card glass-inset">
+              <div class="channel-top">
+                <div class="channel-icon">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                     <polyline points="22,6 12,13 2,6"></polyline>
                   </svg>
                 </div>
-                <div class="contact-info">
-                  <span class="mono label-sm">DIRECT EMAIL</span>
-                  <a href="mailto:officialshahid156@gmail.com">officialshahid156@gmail.com</a>
-                </div>
-                <button class="copy-btn mono" id="copyEmailBtn" type="button" data-copy="officialshahid156@gmail.com">Copy</button>
+                <span class="mono label-sm">DIRECT EMAIL</span>
               </div>
+              <a href="mailto:officialshahid156@gmail.com" class="channel-value">officialshahid156@gmail.com</a>
+              <div class="channel-actions">
+                <a href="mailto:officialshahid156@gmail.com" class="mini-btn mini-btn-primary mono">Email Now</a>
+                <button class="mini-btn mono" id="copyEmailBtn" type="button" data-copy="officialshahid156@gmail.com">Copy Address</button>
+              </div>
+            </div>
 
-              <div class="contact-row">
-                <div class="contact-icon">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- GitHub Channel -->
+            <div class="channel-card glass-inset">
+              <div class="channel-top">
+                <div class="channel-icon">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                </div>
+                <span class="mono label-sm">GITHUB PROFILE</span>
+              </div>
+              <a href="https://github.com/firstcompile-ai" target="_blank" rel="noopener noreferrer" class="channel-value">github.com/firstcompile-ai</a>
+              <div class="channel-actions">
+                <a href="https://github.com/firstcompile-ai" target="_blank" rel="noopener noreferrer" class="mini-btn mini-btn-primary mono">Open GitHub</a>
+                <a href="https://github.com/firstcompile-ai?tab=repositories" target="_blank" rel="noopener noreferrer" class="mini-btn mono">All Repos</a>
+              </div>
+            </div>
+
+            <!-- Location & Studio -->
+            <div class="channel-card glass-inset">
+              <div class="channel-top">
+                <div class="channel-icon">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
                 </div>
-                <div class="contact-info">
-                  <span class="mono label-sm">LOCATION</span>
-                  <span>Araria, Bihar 854311, India</span>
-                </div>
+                <span class="mono label-sm">STUDIO &amp; BASE</span>
               </div>
-
-              <div class="contact-row">
-                <div class="contact-icon">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-                  </svg>
-                </div>
-                <div class="contact-info">
-                  <span class="mono label-sm">GITHUB</span>
-                  <a href="https://github.com/firstcompile-ai" target="_blank" rel="noopener noreferrer">github.com/firstcompile-ai</a>
-                </div>
+              <span class="channel-value">Araria, Bihar 854311, India</span>
+              <div class="channel-actions">
+                <span class="mono studio-pill">Flexible Software</span>
+                <span class="mono studio-pill">IST (UTC+5:30)</span>
               </div>
             </div>
           </div>
-
-          <!-- Real Mailto Composer (Opens User's Real Email Client) -->
-          <form class="mail-composer" id="mailComposer">
-            <h3 class="composer-title">Launch Direct Email</h3>
-            <p class="composer-note">Drafts directly into your email app addressed to <code>officialshahid156@gmail.com</code>.</p>
-
-            <label class="field">
-              <span class="mono">Your Name</span>
-              <input type="text" id="senderName" required placeholder="Enter your name" />
-            </label>
-
-            <label class="field">
-              <span class="mono">Subject</span>
-              <input type="text" id="mailSubject" required placeholder="Project inquiry / Collaboration" />
-            </label>
-
-            <label class="field">
-              <span class="mono">Message</span>
-              <textarea id="mailBody" rows="4" required placeholder="Tell me about what you want to build..."></textarea>
-            </label>
-
-            <button type="submit" class="btn btn-primary btn-full">
-              <span>Open in Email Client</span>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="22" y1="2" x2="11" y2="13"></line>
-                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-              </svg>
-            </button>
-          </form>
         </div>
       </div>
     </section>
@@ -431,7 +413,7 @@
   <!-- Interactive Terminal Modal -->
   <div class="terminal-modal" id="terminalModal" aria-hidden="true" role="dialog" aria-labelledby="terminalTitle">
     <div class="terminal-backdrop" id="terminalBackdrop"></div>
-    <div class="terminal-window">
+    <div class="terminal-window glass-card">
       <div class="terminal-header">
         <div class="window-dots">
           <span class="dot dot-red"></span>

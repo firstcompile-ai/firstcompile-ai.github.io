@@ -26,7 +26,6 @@
   ];
 
   let liveRepos = [];
-  let liveProfile = null;
 
   // 1. Scroll Progress Bar & Active Nav Link
   const scrollProgress = document.getElementById("scrollProgress");
@@ -204,7 +203,7 @@
     });
   });
 
-  // 8. Live GitHub REST API Sync (100% Real Data, Zero Hardcoded Fallbacks)
+  // 8. Live GitHub REST API Sync (100% Real Data)
   function formatDate(iso) {
     if (!iso) return "N/A";
     return new Date(iso).toLocaleDateString("en-IN", {
@@ -283,7 +282,6 @@
       const user = await userRes.json();
       const repos = await reposRes.json();
 
-      liveProfile = user;
       liveRepos = Array.isArray(repos) ? repos : [];
 
       const totalStars = liveRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
@@ -360,85 +358,7 @@
     }
   });
 
-  // 10. Interactive Terminal Modal (Ctrl+K)
-  const modal = document.getElementById("terminalModal");
-  const openBtn = document.getElementById("openTerminalBtn");
-  const closeBtn = document.getElementById("closeTerminalBtn");
-  const backdrop = document.getElementById("terminalBackdrop");
-  const termOutput = document.getElementById("terminalOutput");
-  const termForm = document.getElementById("terminalForm");
-  const termInput = document.getElementById("terminalInput");
-
-  function appendTerm(text, cls = "") {
-    const div = document.createElement("div");
-    div.className = `term-line ${cls}`;
-    div.textContent = text;
-    termOutput.appendChild(div);
-    termOutput.scrollTop = termOutput.scrollHeight;
-  }
-
-  function openTerminal() {
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-    if (!termOutput.childElementCount) {
-      appendTerm("First Compile Interactive Shell [v2.0]", "term-cmd");
-      appendTerm("Type 'help' to list available commands.", "term-muted");
-    }
-    setTimeout(() => termInput.focus(), 50);
-  }
-
-  function closeTerminal() {
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-  }
-
-  openBtn.addEventListener("click", openTerminal);
-  closeBtn.addEventListener("click", closeTerminal);
-  backdrop.addEventListener("click", closeTerminal);
-
-  window.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      modal.classList.contains("open") ? closeTerminal() : openTerminal();
-    } else if (e.key === "Escape" && modal.classList.contains("open")) {
-      closeTerminal();
-    }
-  });
-
-  termForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const raw = termInput.value.trim();
-    if (!raw) return;
-    appendTerm(`$ ${raw}`, "term-cmd");
-    const cmd = raw.toLowerCase();
-
-    if (cmd === "help") {
-      appendTerm("Available commands:\n  whoami   - Verified developer identity\n  stack    - Core technology stack\n  repos    - Live public GitHub repositories\n  contact  - Direct email & location\n  github   - Open github.com/firstcompile-ai\n  clear    - Clear terminal output");
-    } else if (cmd === "whoami") {
-      appendTerm(`Name: Md. Shahid (First Compile)\nStudio: ${liveProfile?.company?.trim() || "Flexible Software"}\nLocation: ${liveProfile?.location || "Araria, Bihar 854311"}\nBio: ${liveProfile?.bio || "Full-Stack Android & Web Developer"}`);
-    } else if (cmd === "stack") {
-      appendTerm(TECH_STACK.map((t) => t.name).join(" • "));
-    } else if (cmd === "repos") {
-      if (liveRepos.length) {
-        appendTerm(liveRepos.map((r) => `- ${r.name} (${r.stargazers_count} stars) -> ${r.html_url}`).join("\n"));
-      } else {
-        appendTerm("Visit https://github.com/firstcompile-ai?tab=repositories");
-      }
-    } else if (cmd === "contact") {
-      appendTerm(`Email: ${EMAIL}\nGitHub: https://github.com/${GITHUB_USER}\nLocation: Araria, Bihar 854311, India`);
-    } else if (cmd === "github") {
-      appendTerm("Opening https://github.com/firstcompile-ai ...");
-      window.open(`https://github.com/${GITHUB_USER}`, "_blank", "noopener,noreferrer");
-    } else if (cmd === "clear") {
-      termOutput.innerHTML = "";
-    } else {
-      appendTerm(`Command not found: ${raw}. Type 'help' for commands.`, "term-muted");
-    }
-
-    termInput.value = "";
-  });
-
-  // 11. Animated Obsidian Cyber Constellation Canvas
+  // 10. Animated Obsidian Cyber Constellation Canvas
   const canvas = document.getElementById("bgCanvas");
   const ctx = canvas.getContext("2d");
   let particles = [];

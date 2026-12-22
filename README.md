@@ -5,10 +5,9 @@ Live portfolio website for **Md. Shahid (First Compile)** at **Flexible Software
 ## Highlights
 
 * **100% Real Live Data:** Dynamically syncs profile details, public repositories, stars, followers, and contribution graph directly from the GitHub REST API (`api.github.com/users/firstcompile-ai`).
-* **Obsidian Glassmorphic Design:** Custom dark obsidian theme (`#050806`) with neon green (`#39FF14`) and cyan (`#00F5D4`) accents, vector-only SVG icons, cursor-tracking spotlight cards, and a 3D interactive identity card.
-* **Interactive Developer Terminal (`Ctrl + K`):** Built-in command shell supporting `whoami`, `stack`, `repos`, `contact`, `github`, `clear`, and `help`.
+* **Obsidian Liquid Glassmorphism:** Multi-layered dark obsidian glass surfaces (`#040705`) with neon green (`#39FF14`) and cyan (`#00F5D4`) accents, vector-only SVG icons, animated aurora orbs, shimmer sweeps, cursor-tracking spotlight cards, and a 3D interactive identity card.
 * **Animated Cyber-Constellation Canvas:** Lightweight, responsive 60fps HTML5 canvas particle network.
-* **Direct Contact Hub:** One-click email copy and a real `mailto:` email launcher with zero fake backend forms.
+* **Direct Verified Channels:** Direct email (`officialshahid156@gmail.com`) with one-click copy, GitHub profile links, and studio info with zero fake forms or dummy data.
 
 ## License
 
